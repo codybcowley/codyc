@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simple professional résumé page for Cody Cowley.">
+  <title>Cody Cowley | Résumé</title>
+  <!-- Bootstrap provides a clean, responsive layout for this professional page. -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root { --navy: #142b4a; --blue: #315f91; --pale: #f3f6fa; }
+    body { color: #253449; background: var(--pale); font-family: Arial, Helvetica, sans-serif; }
+    .navbar { background: var(--navy); }
+    .hero { background: linear-gradient(135deg, #142b4a, #315f91); color: white; }
+    .section-card { border: 0; border-radius: 14px; box-shadow: 0 5px 20px rgba(20,43,74,.08); }
+    .section-label { color: var(--blue); text-transform: uppercase; letter-spacing: .09em; font-size: .78rem; font-weight: 700; }
+    .edit-note { border-left: 4px solid #e3a72f; background: #fff8e8; }
+    footer { color: #5e6b7b; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">Cody Cowley</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <div class="navbar-nav ms-auto">
+          <a class="nav-link active" aria-current="page" href="index.html">Résumé</a>
+          <a class="nav-link" href="basketball.html">Basketball page</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero py-5">
+    <div class="container py-3">
+      <p class="text-uppercase small fw-semibold mb-2">Professional résumé</p>
+      <h1 class="display-5 fw-bold">Cody Cowley</h1>
+      <p class="lead mb-0">Student | Reliable teammate | Ready to learn</p>
+    </div>
+  </header>
+
+  <main class="container py-5">
+    <div class="alert edit-note mb-4" role="note">
+      <strong>Personalize this page:</strong> Replace the bracketed text with your real information. Delete any section that does not fit you. This starter uses placeholders rather than inventing experience or awards.
+    </div>
+
+    <div class="row g-4">
+      <section class="col-lg-8" aria-labelledby="education-heading">
+        <div class="card section-card h-100"><div class="card-body p-4 p-md-5">
+          <p class="section-label mb-2">Brigham Young University</p>
+          <h2 class="h3 mb-3" id="education-heading">Education</h2>
+          <div class="mb-4">
+            <h3 class="h5 mb-1">Stasbury Highschool</h3>
+            <p class="mb-1">[City, State] · Expected graduation: May 2029</p>
+            <p class="text-secondary mb-0">Relevant coursework: Marketing, Accounting, Information Systems</p>
+          </div>
+          <hr>
+          <p class="section-label mb-2 mt-4">Experience</p>
+          <h2 class="h3 mb-3">Work &amp; Experience</h2>
+          <div class="mb-4">
+            <h3 class="h5 mb-1">Sales Manager · Greenix</h3>
+            <p class="text-secondary mb-2">Green Bay, Wisconsin · [April 2024 - Current</p>
+            <ul class="mb-0">
+              <li>Learned how to lead a team ans support others when they have difficulties</li>
+              <li>I practiced my pitch and my abilities to communicate effectively product information!</li>
+            </ul>
+          </div>
+          
+        </div></div>
+      </section>
+
+      <aside class="col-lg-4">
+        <div class="card section-card mb-4"><div class="card-body p-4">
+          <p class="section-label mb-2">Profile</p>
+          <h2 class="h4">About me</h2>
+          <p class="mb-0">I am working extremely hard to grow my knowledge and abilities so I can one day own my own business and provide value to the world!</p>
+        </div></div>
+        <div class="card section-card mb-4"><div class="card-body p-4">
+          <p class="section-label mb-2">Skills</p>
+          <h2 class="h4">Skills</h2>
+          <ul class="mb-0">
+            <li>[Communication]</li><li>[Teamwork]</li><li>[Organization]</li><li>Hard Work</li>
+          </ul>
+        </div></div>
+        <div class="card section-card"><div class="card-body p-4">
+          <p class="section-label mb-2">Optional</p>
+          <h2 class="h4">Awards &amp; activities</h2>
+          
+        </div></div>
+      </aside>
+    </div>
+    <div class="text-center mt-5"><a class="btn btn-primary btn-lg" href="basketball.html">Visit my basketball page</a></div>
+  </main>
+  <footer class="container text-center pb-4"><small>Résumé content is written in HTML and can be updated directly in index.html.</small></footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

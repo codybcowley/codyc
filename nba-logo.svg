@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 260" role="img" aria-labelledby="title desc">
+  <title id="title">NBA-inspired basketball emblem</title>
+  <desc id="desc">A red and blue vertical basketball badge with a white player silhouette and NBA letters.</desc>
+  <rect x="4" y="4" width="172" height="252" rx="16" fill="#fff" stroke="#d8e0e8" stroke-width="4"/>
+  <rect x="16" y="16" width="148" height="202" rx="10" fill="#17458a"/>
+  <path d="M90 16h64a10 10 0 0 1 10 10v182a10 10 0 0 1-10 10H90z" fill="#c93b4b"/>
+  <path fill="#fff" d="M100 42c-7 0-12 6-12 13 0 5 2 9 6 11l-8 18-29 19c-5 3-7 9-4 14 3 5 9 6 14 3l24-15-10 26-24 35c-4 5-3 12 2 15 5 4 12 2 16-3l25-33 14-27 14 23 7 34c1 6 7 10 13 8 6-1 9-7 8-13l-8-39c0-2-1-4-3-6l-20-31 10-23c4-2 7-6 7-11 0-7-5-13-12-13-6 0-11 5-12 11l-20 2c-2-5-7-8-13-8z"/>
+  <circle cx="50" cy="105" r="7" fill="#fff"/>
+  <text x="90" y="244" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="800" letter-spacing="5" fill="#173f70">NBA</text>
+</svg>

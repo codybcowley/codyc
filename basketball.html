@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simple fan page about basketball and NBA stats.">
+  <title>Basketball &amp; NBA Stats</title>
+  <!-- This is a from-scratch page: it does not load Bootstrap or a theme. -->
+  <link rel="stylesheet" href="basketball.css">
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="masthead" id="top">
+      <div class="brand-row">
+        <img class="nba-logo" src="assets/nba-logo.svg" alt="Stylized red, white, and blue NBA basketball emblem">
+        <div>
+          <p class="eyebrow">A fan page by Cody</p>
+          <h1>Basketball: skill, speed, and stats</h1>
+        </div>
+      </div>
+      <p class="intro">Basketball is fun to watch because one good pass or defensive stop can change the whole game. I especially like the energy of NBA games and the Minnesota Timberwolves.</p>
+      <nav class="page-nav" aria-label="Page navigation">
+        <a href="#why-basketball">Why basketball</a>
+        <a href="#wolves-stats">Timberwolves stats</a>
+        <a href="#tableau">Interactive graph</a>
+        <a href="number-game.html">Play the number game</a>
+        <a href="index.html">Professional résumé page</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="content-card" id="why-basketball">
+        <p class="eyebrow">The game</p>
+        <h2>Why I enjoy basketball</h2>
+        <p>I like that basketball takes teamwork, communication, and quick decisions. A team has to score, but it also has to rebound, defend, and stay composed when the game gets close.</p>
+        <p>Here are a few parts of the game I enjoy watching:</p>
+        <ol>
+          <li>Offense
+            <ul>
+              <li>Players move without the ball to create open shots.</li>
+              <li>Good passing can make a tough defense move.</li>
+            </ul>
+          </li>
+          <li>Defense
+            <ul>
+              <li>Communication helps teammates cover screens and cutters.</li>
+              <li>A rebound can finish a defensive possession.</li>
+            </ul>
+          </li>
+          <li>Late-game moments, when every possession matters.</li>
+        </ol>
+        <p class="small-note">The ordered list contains unordered lists, as required for this page.</p>
+      </div>
+
+      <div class="content-card stats-card" id="wolves-stats">
+        <p class="eyebrow">A recent NBA game</p>
+        <h2>Timberwolves vs. Trail Blazers</h2>
+        <p>On November 17, 2026, Minnesota beat Portland <strong>106–105</strong>. Ayo Dosunmu scored <strong>30 points</strong>, including seven three-pointers. Jaden McDaniels added <strong>22 points</strong>.</p>
+        <div class="stat-row" aria-label="Game statistics">
+          <div class="stat-box"><span class="stat-number">106</span><span class="stat-label">Minnesota points</span></div>
+          <div class="stat-box"><span class="stat-number">105</span><span class="stat-label">Portland points</span></div>
+          <div class="stat-box"><span class="stat-number">30</span><span class="stat-label">Dosunmu points</span></div>
+        </div>
+        <p class="source-line">Source: <a href="https://www.youtube.com/watch?v=d91Hd6wz5ls" target="_blank" rel="noopener noreferrer">NBA's official game highlights on YouTube</a>.</p>
+        <h3>Game highlights</h3>
+        <div class="video-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/d91Hd6wz5ls" title="Trail Blazers at Timberwolves full game highlights, November 17, 2026" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <p class="source-line">If the player is blocked by a browser or school network, <a href="https://www.youtube.com/watch?v=d91Hd6wz5ls" target="_blank" rel="noopener noreferrer">open the highlight video on YouTube</a>.</p>
+      </div>
+
+      <div class="content-card" id="tableau">
+        <p class="eyebrow">Explore the numbers</p>
+        <h2>Interactive NBA dashboard</h2>
+        <p>This public Tableau dashboard lets you explore NBA player and team statistics. Use the controls inside the graph to filter or compare the data.</p>
+        <div class="tableau-frame">
+          <iframe src="https://public.tableau.com/views/NBAStatsDashboard-Season2022-2023LastUpdatedFeb2023/Dashboard1?:showVizHome=no&amp;:embed=true" title="Interactive Tableau NBA stats dashboard" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <p class="source-line">Dashboard: <a href="https://public.tableau.com/app/profile/joseph.lim6455/viz/NBAStatsDashboard-Season2022-2023LastUpdatedFeb2023/Dashboard1" target="_blank" rel="noopener noreferrer">NBA Stats Dashboard on Tableau Public</a> (2022–23 season).</p>
+      </div>
+    </main>
+
+    <footer class="footer-card">
+      <p>Thanks for visiting my basketball page.</p>
+      <p><a href="#top">Back to top</a> · <a href="number-game.html">Play Milo's Mystery Number</a> · <a href="index.html">Back to my professional page</a></p>
+      <p class="small-note">The NBA and team names/logos belong to their respective owners. This student page is for an educational assignment.</p>
+    </footer>
+  </div>
+</body>
+</html>

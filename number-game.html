@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Milo's Mystery Number</title>
+  <style>
+    /* One-page app: styles, HTML, and JavaScript are all in this file. */
+    :root { color-scheme: light; font-family: Arial, Helvetica, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; padding: 24px; background: #eaf5ff; color: #20344d; display: grid; place-items: center; }
+    .game { width: min(100%, 520px); padding: 30px; text-align: center; background: #fff; border: 3px solid #d4e8ff; border-radius: 24px; box-shadow: 0 12px 30px #264c7020; }
+    .badge { display: inline-block; margin-bottom: 8px; padding: 6px 12px; border-radius: 99px; color: #174f8a; background: #e7f2ff; font-size: .83rem; font-weight: 700; }
+    h1 { margin: 4px 0 10px; color: #174f8a; font-size: clamp(1.8rem, 7vw, 2.5rem); }
+    .mascot { font-size: 4.2rem; line-height: 1.15; }
+    .rules { margin: 0 auto 22px; max-width: 380px; color: #526579; line-height: 1.55; }
+    .range { color: #b84436; font-weight: 700; }
+    form { display: flex; justify-content: center; gap: 10px; margin: 18px 0; }
+    input { width: 130px; border: 2px solid #aac9e8; border-radius: 12px; padding: 12px; font-size: 1.2rem; text-align: center; }
+    input:focus, button:focus-visible, a:focus-visible { outline: 3px solid #f4bd4f; outline-offset: 3px; }
+    button { border: 0; border-radius: 12px; padding: 12px 18px; color: #fff; background: #2872b8; font-size: 1rem; font-weight: 700; cursor: pointer; }
+    button:hover { background: #1d5e9d; }
+    button:disabled, input:disabled { cursor: not-allowed; opacity: .55; }
+    .tries { margin: 10px 0; color: #526579; font-weight: 700; }
+    .message { min-height: 58px; margin: 16px 0; padding: 14px; border-radius: 14px; background: #f0f7ff; font-size: 1.05rem; font-weight: 700; }
+    .message.win { color: #17663b; background: #e8f8ee; }
+    .message.over { color: #8a382d; background: #fff0eb; }
+    .again { background: #efaa2d; color: #3e2b0b; }
+    .again:hover { background: #df9613; }
+    .back { display: inline-block; margin-top: 22px; color: #174f8a; font-weight: 700; }
+    @media (max-width: 420px) { .game { padding: 24px 18px; } form { flex-direction: column; } input, form button { width: 100%; } }
+  </style>
+</head>
+<body>
+  <main class="game">
+    <div class="mascot" aria-hidden="true">🦊</div>
+    <span class="badge">A tiny brain challenge</span>
+    <h1>Milo's Mystery Number</h1>
+    <p class="rules">Milo picked a secret number from <span class="range">1 to 20</span>. Can you guess it in six tries? He'll tell you if your guess should be higher or lower.</p>
+    <form id="guess-form">
+      <label for="guess" style="position:absolute;left:-9999px">Your guess, from 1 to 20</label>
+      <input id="guess" type="number" min="1" max="20" inputmode="numeric" placeholder="1–20" required autocomplete="off">
+      <button id="guess-button" type="submit">Guess!</button>
+    </form>
+    <p class="tries" id="tries">Guesses left: 6</p>
+    <p class="message" id="message" role="status" aria-live="polite">Type a number and let's play!</p>
+    <button class="again" id="again" type="button">Start a new game</button>
+    <br><a class="back" href="basketball.html">Back to my basketball page</a>
+  </main>
+  <script>
+    const form = document.querySelector('#guess-form');
+    const input = document.querySelector('#guess');
+    const message = document.querySelector('#message');
+    const triesLabel = document.querySelector('#tries');
+    const guessButton = document.querySelector('#guess-button');
+    let secret = pickNumber();
+    let guessesLeft = 6;
+
+    function pickNumber() {
+      return Math.floor(Math.random() * 20) + 1;
+    }
+
+    function finishGame() {
+      input.disabled = true;
+      guessButton.disabled = true;
+    }
+
+    function startNewGame() {
+      secret = pickNumber();
+      guessesLeft = 6;
+      input.disabled = false;
+      guessButton.disabled = false;
+      input.value = '';
+      triesLabel.textContent = 'Guesses left: 6';
+      message.className = 'message';
+      message.textContent = "Type a number and let's play!";
+      input.focus();
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const guess = Number(input.value);
+
+      if (!Number.isInteger(guess) || guess < 1 || guess > 20) {
+        message.textContent = 'Pick a whole number from 1 to 20.';
+        input.focus();
+        return;
+      }
+
+      guessesLeft -= 1;
+      triesLabel.textContent = 'Guesses left: ' + guessesLeft;
+
+      if (guess === secret) {
+        message.textContent = 'You got it! Milo is impressed! 🎉';
+        message.className = 'message win';
+        finishGame();
+      } else if (guessesLeft === 0) {
+        message.textContent = 'Nice try! Milo was thinking of ' + secret + '. Press “Start a new game” to play again.';
+        message.className = 'message over';
+        finishGame();
+      } else {
+        message.textContent = guess < secret ? 'Go higher! ⬆️ Try again.' : 'Go lower! ⬇️ Try again.';
+        input.value = '';
+        input.focus();
+      }
+    });
+
+    document.querySelector('#again').addEventListener('click', startNewGame);
+  </script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+/* Original stylesheet for basketball.html. No Bootstrap styles are used here. */
+:root {
+  --ink: #17283b;
+  --muted: #526579;
+  --blue: #173f70;
+  --red: #c83d4c;
+  --paper: #f3f6f8;
+  --white: #ffffff;
+  --line: #d7e0e8;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background-color: #e8eef3;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.65;
+}
+a { color: #164f86; text-underline-offset: 3px; }
+a:hover, a:focus { color: #a32335; }
+.page-wrap { width: min(100% - 32px, 1000px); margin: 28px auto; }
+.masthead, .content-card, .footer-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(23, 40, 59, .07);
+  margin-bottom: 22px;
+  padding: 28px;
+}
+.masthead { border-top: 6px solid var(--blue); }
+.brand-row { align-items: center; display: flex; gap: 22px; }
+.nba-logo { display: block; width: 78px; height: 112px; flex: 0 0 auto; }
+h1, h2, h3 { color: var(--blue); line-height: 1.2; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.7rem); margin: 0 0 8px; }
+h2 { font-size: 1.65rem; margin: 0 0 14px; }
+h3 { font-size: 1.2rem; margin: 24px 0 12px; }
+p { margin: 0 0 14px; }
+.eyebrow { color: var(--red); font-size: .76rem; font-weight: 700; letter-spacing: .12em; margin-bottom: 8px; text-transform: uppercase; }
+.intro { color: var(--muted); font-size: 1.08rem; margin: 22px 0; max-width: 760px; }
+.page-nav { display: flex; flex-wrap: wrap; gap: 10px; }
+.page-nav a { background: #edf3f8; border-radius: 20px; font-size: .94rem; font-weight: 700; padding: 8px 14px; text-decoration: none; }
+.content-card { padding: 30px; }
+ol { padding-left: 24px; }
+ol > li { margin: 9px 0; }
+ul { padding-left: 24px; }
+.small-note, .source-line { color: var(--muted); font-size: .9rem; }
+.small-note { margin-bottom: 0; }
+.stats-card { border-left: 5px solid var(--red); }
+.stat-row { display: grid; gap: 12px; grid-template-columns: repeat(3, 1fr); margin: 20px 0 10px; }
+.stat-box { background: #f1f5f9; border-radius: 10px; padding: 15px; text-align: center; }
+.stat-number { color: var(--blue); display: block; font-size: 1.8rem; font-weight: 800; line-height: 1.15; }
+.stat-label { color: var(--muted); display: block; font-size: .84rem; margin-top: 5px; }
+.video-frame, .tableau-frame { background: #101820; border-radius: 10px; overflow: hidden; width: 100%; }
+.video-frame { aspect-ratio: 16 / 9; }
+.tableau-frame { aspect-ratio: 16 / 10; background: #f4f6f8; }
+.video-frame iframe, .tableau-frame iframe { border: 0; display: block; height: 100%; width: 100%; }
+.footer-card { color: var(--muted); text-align: center; }
+.footer-card p { margin-bottom: 8px; }
+
+@media (max-width: 600px) {
+  .page-wrap { margin: 14px auto; width: min(100% - 20px, 1000px); }
+  .masthead, .content-card, .footer-card { padding: 20px; }
+  .brand-row { align-items: flex-start; gap: 14px; }
+  .nba-logo { width: 54px; height: 78px; }
+  .stat-row { grid-template-columns: 1fr; }
+  .tableau-frame { aspect-ratio: 4 / 5; }
+}
